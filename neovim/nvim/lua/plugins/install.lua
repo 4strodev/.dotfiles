@@ -106,7 +106,7 @@ require("lazy").setup({
             event = "InsertEnter",
             version = "v2.*",
             dependencies = {
-                { "rafamadriz/friendly-snippets", dir = "/home/astro/Dev/friendly-snippets" },
+                { "rafamadriz/friendly-snippets" },
             },
             build = "make install_jsregexp",
         }, settings("luasnip")),
