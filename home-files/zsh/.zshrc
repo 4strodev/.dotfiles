@@ -1,4 +1,11 @@
+if [ -f "$HOME/.prezshrc" ]; then
+    source "$HOME/.prezshrc"
+fi
+
 if [ -f "$HOME/.zshcustom" ]; then
+    # Prints a kernel-style syslog WARNING prefix
+    printf '<warning> %s\n' ".zshcustom is deprecated in favor of .prezshrc"   
+
     source "$HOME/.zshcustom"
 fi
 
@@ -136,13 +143,6 @@ alias git-alias='less $HOME/.zim/modules/git/init.zsh'
 alias devim='nvim -u $HOME/.config/nvim/devinit.lua'
 alias cleanvim='nvim -u NORC'
 
-source <(fzf --zsh)
-
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
-
 # Start the GPG agent if it's not already running
 if ! gpgconf --list-dirs agent-socket > /dev/null 2>&1; then
     eval $(gpg-agent --daemon --write-env-file "$HOME/.gpg-agent-info")
@@ -166,3 +166,7 @@ if [ -f '/usr/local/bin/aws_completer' ]; then
 fi
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=blue"
+
+if [ -f "$HOME/.postzshrc" ]; then
+    source "$HOME/.postzshrc"
+fi
