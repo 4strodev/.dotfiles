@@ -51,7 +51,7 @@ require("lazy").setup({
         -- hex colorizer
         vim.tbl_extend("force", {
             "catgoose/nvim-colorizer.lua",
-            event = "BufReadPre",
+            ft = { "css", "html" },
         }, settings("colorizer")),
 
         -- telescope 🔭

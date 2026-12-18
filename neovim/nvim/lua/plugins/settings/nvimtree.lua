@@ -15,7 +15,7 @@ function M.setup()
             side = "right"
         },
         renderer = {
-            group_empty = false,
+            group_empty = true,
         }
     })
 

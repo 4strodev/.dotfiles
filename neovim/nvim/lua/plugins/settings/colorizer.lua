@@ -2,10 +2,12 @@ local M = {}
 
 function M.setup()
     require "colorizer".setup {
-        'css',
-        html = {
-            mode = 'foreground'
-        }
+        filetypes = {
+            'css',
+            html = {
+                mode = 'foreground'
+            },
+        },
     }
 end
 
