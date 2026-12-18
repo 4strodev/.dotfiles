@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+
+HASH=$(pwd | sha256sum)
+ID=${HASH:0:15}
+
+if zellij list-sessions -s | grep -q "^$ID$"; then
+    zellij attach $ID
+else
+    zellij -s $ID
+fi
